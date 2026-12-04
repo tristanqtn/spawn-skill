@@ -75,6 +75,11 @@ needed `/etc/protocols` to exist.
 rule and will change. Anything else you want to parse, parse from the environment
 instead: `spawn ls` is for humans.
 
+`spawn __changed <paths...>` is the other parseable one, and the only hidden command
+worth knowing: given changed file paths it prints `kind=tool-only|docs|engine` and the
+affected suites as JSON, in `GITHUB_OUTPUT` form. It is what decides whether a pull
+request to spawn needs a human — see [contributing.md](contributing.md).
+
 ## What state exists
 
 Container labels, and nothing else. There is no database and no state file to get out of

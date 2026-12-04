@@ -105,3 +105,4 @@ Read these only when you need them — the loop above covers most work.
 | [reference/manifest.md](reference/manifest.md) | the work needs something the MCP tools do not expose: a host mount, a port, a capability, a VPN, secrets, resource limits |
 | [reference/cli.md](reference/cli.md) | the MCP tools are not available and you are driving `spawn` as a command |
 | [reference/troubleshooting.md](reference/troubleshooting.md) | a call failed and the message was not self-explanatory |
+| [reference/contributing.md](reference/contributing.md) | a tool is missing from spawn and the task is to add it, rather than to work around it |
