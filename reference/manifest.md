@@ -44,7 +44,7 @@ shell exists and TLS works without declaring them.
 | `env` | table | `{}` | environment variables. Keys must be valid shell identifiers. |
 | `mounts` | string[] | `[]` | `host:container` or `host:container:ro`. A relative host path is resolved against the manifest. |
 | `ports` | string[] | `[]` | `host:container` or `host:container/udp`. |
-| `caps` | string[] | `[]` | Linux capabilities, e.g. `["NET_RAW", "NET_ADMIN"]`. |
+| `caps` | string[] | `[]` | Linux capabilities, e.g. `["NET_RAW"]`. |
 | `devices` | string[] | `[]` | host device paths, e.g. `["/dev/net/tun"]`. |
 | `persist` | string[] | `[]` | directories that survive `spawn rm` and a rebuild. |
 
@@ -52,6 +52,12 @@ shell exists and TLS works without declaring them.
 flags, because the privilege an environment holds is exactly what is worth reviewing.
 Without `NET_RAW`, `ping` fails at exec and nmap dies with `dnet: Failed to open device
 eth0` — and neither error names the cause.
+
+**Do not add `NET_ADMIN` for a VPN or an egress policy.** spawn applies the policy and
+starts the VPN client through a privileged exec, so the env itself never holds it. An env
+that does hold `NET_ADMIN` can remove its own policy with `nft flush ruleset`, and
+`spawn check` and `spawn up` warn when a manifest grants it next to `[network]` or
+`[vpn]`.
 
 A host path that does not exist fails **before** the nix build, not after, so a typo
 does not cost you a download.

@@ -62,11 +62,16 @@ broken:
 
 ## If nixpkgs has the wrong version
 
-spawn can maintain the package itself: one file, `cli/pkgs/<attr>.nix`, a plain
+spawn can maintain the package itself: one file, `pkgs/<attr>.nix`, a plain
 `final: prev:` overlay fragment. It applies only to manifests that resolve that
 attribute, so a mistake cannot break an unrelated environment. `pkgs/hashcat.nix` and
 `pkgs/neo4j.nix` are the worked examples — both state *why* the override exists, which
 is the one thing a later reader cannot reconstruct.
+
+An override **waits for a maintainer**. A fragment is arbitrary nix, evaluated on every
+user's host at `spawn up`, outside any container, and no smoke check can tell a tampered
+`src` from a real one -- so it is classified `engine`. Put an override in its own pull
+request, apart from any suite edit, so the suite edit still merges itself.
 
 ## Stay on the side that merges itself
 
@@ -79,9 +84,12 @@ spawn __changed $(git diff --name-only main...HEAD)
 
 | Touched | Classified | Outcome |
 |---|---|---|
-| `profiles/*.toml`, `pkgs/*.nix` | `tool-only` | merges on green, typically under 30 minutes, nobody awake |
+| `profiles/*.toml` | `tool-only` | merges on green, typically under 30 minutes, nobody awake |
 | `*.md` | `docs` | same |
-| **anything else — any `.go` file, the workflows, the templates, `go.mod`** | `engine` | waits for a maintainer, indefinitely |
+| **anything else — any `.go` file, `pkgs/*.nix`, the workflows, the templates, `go.mod`** | `engine` | waits for a maintainer, indefinitely |
+
+A rename counts under both its old and new names, so renaming a file to `*.md` does not
+make it documentation.
 
 So: **do not edit a Go file to add a tool.** Nothing about adding a tool requires one,
 and one unrelated `.go` hunk moves the whole change into the queue it was designed to

@@ -83,6 +83,18 @@ A profile never grants a capability on its own. That is deliberate -- privileges
 in the manifest where they can be reviewed -- so the note is telling you what to add,
 not describing what you already have.
 
+## `nft` or `wg` inside the env says "Operation not permitted"
+
+Expected. An env with an egress policy or a VPN does not hold `NET_ADMIN` -- if it did,
+anything in it could remove its own policy -- so reading or changing the ruleset or the
+tunnel from inside fails. Use `spawn audit <env>` for what the policy refused. Granting
+`NET_ADMIN` in `caps` makes the error go away and the policy optional; spawn warns when
+you do.
+
+If network setup itself fails and the policy could not be loaded, `spawn up` stops the
+env rather than leave it running unfiltered. A tunnel that fails *behind* a loaded policy
+leaves the env up and sealed, so it can be debugged.
+
 ## sshd rejects a password you know is right
 
 Use a key. Public-key auth into an env works and password auth does not, however

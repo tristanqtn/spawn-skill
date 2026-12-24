@@ -24,7 +24,7 @@ A command that takes a manifest defaults to `./spawn.toml`.
 | `spawn restore <env> <tag>` | put a snapshot back. |
 | `spawn fork <env> <new-name>` | copy an environment into a new one. |
 | `spawn export <env> <file.tar.gz>` | write it to a portable archive. |
-| `spawn import <file.tar.gz> [new-name]` | rebuild an environment from an archive. |
+| `spawn import <file.tar.gz> [new-name]` | rebuild an environment from an archive. If its manifest mounts, copies, decrypts or publishes anything on the host, it is unpacked but **not built**: spawn lists what it reaches and prints the `spawn up` to run once you have read it. |
 | `spawn doctor [manifest.toml]` | check the host, and a manifest against it. |
 | `spawn profiles [--names]` | list the built-in suites. |
 | `spawn completion <bash\|zsh\|fish>` | print a completion script. |
