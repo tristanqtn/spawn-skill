@@ -175,6 +175,11 @@ open.
 guarantees traffic actually goes through it. They are different properties: with the
 switch on and no default route via the tunnel, an environment is simply offline.
 
+**The policy filters output only.** Inbound connections to a listener in the
+environment are accepted, and their replies leave as established traffic, so a reverse
+shell from a target on the VPN lands on `$SPAWN_VPN_IP` (`spawn ip <env>` from the host).
+Nothing needs adding to `allow` for it.
+
 Kernel WireGuard works rootless. There is a `wireguard-go` userspace fallback when the
 module is unavailable.
 
