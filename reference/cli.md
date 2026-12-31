@@ -12,11 +12,14 @@ A command that takes a manifest defaults to `./spawn.toml`.
 |---|---|
 | `spawn init` | write a manifest and editable dotfiles here. `--force` overwrites. |
 | `spawn up [manifest.toml\|<env>] [cmd...]` | build an environment and enter it. |
-| `spawn check [manifest.toml]` | evaluate a manifest without building. |
+| `spawn exec [--timeout 5m] <env> [--] <cmd...>` | run one command in an existing env and exit with its status. Output streams line by line, the command is killed if spawn is, `--timeout` kills it after that long (status 124). The scripting verb. |
+| `spawn ip <env>` | print the env's VPN address. Inside the env it is also `$SPAWN_VPN_IP`. |
+| `spawn check [manifest.toml]` | evaluate a manifest without building, and print the effective caps, devices, egress policy and pinned VPN endpoint. |
 | `spawn smoke [--keep] <suite>` | build a suite and run every tool in it. |
 | `spawn ls` | list environments with their state. |
 | `spawn stop <env>` | stop it, keeping the filesystem. |
-| `spawn rm [--purge] <env>` | destroy it. `--purge` also deletes persisted data. |
+| `spawn rm [--purge] <env>...` | destroy one or more. `--purge` also deletes persisted data. |
+| `spawn cp <host> <env>:/path` / `spawn cp <env>:/path <host>` | copy a file into or out of a **running** env, no manifest edit, no rebuild. Reaches `persist` directories. |
 | `spawn diff <env>` | every file the environment changed. |
 | `spawn audit <env>` | destinations the egress policy refused. |
 | `spawn snapshot <env> [tag]` | copy the filesystem aside. Tag defaults to a timestamp. |
@@ -46,6 +49,9 @@ environment name if one exists, and otherwise a command for the default manifest
 `spawn up <name>` **attaches**: no nix build at all, and it starts a stopped
 environment. It works after the manifest is gone, because the shell and profile are
 recorded on the container. This is the quick way back into a box.
+
+With a `[vpn]`, a command or shell waits (up to 30 s) for the tunnel to have an address
+before it starts, so scripts need no `until ip addr show tun0` loop.
 
 Running `spawn up` again on a changed manifest replaces the container and keeps the
 filesystem — so you can iterate on a shell config against a live environment.
